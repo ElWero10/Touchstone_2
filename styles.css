@@ -197,3 +197,24 @@ button[type="reset"] {
     background-color: transparent;
     color: var(--primary);
 }
+
+/* Styling for office hours table */
+
+table {
+    width: 100%;
+    max-width: 440px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--primary);
+    width: 40%;
+}
+
