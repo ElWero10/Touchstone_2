@@ -218,3 +218,17 @@ th {
     width: 40%;
 }
 
+/* Footer */
+
+footer {
+    background-color: var(--surface);
+    color: var(--muted);
+    text-align: center;
+    padding: 1.25rem 1rem;
+    font-size: 0.95rem;
+}
+
+footer a {
+    color: var(--accent);
+    font-weight: 600;
+}
