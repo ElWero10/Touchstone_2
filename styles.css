@@ -30,6 +30,7 @@ video {
     display: block;
     max-width: 100%;
     height: auto;
+    margin-top: .5rem;
 }
 
 /* Header and navigation styles */
@@ -249,4 +250,36 @@ footer {
 footer a {
     color: var(--accent);
     font-weight: 600;
+}
+
+
+
+/* Larger screen layout */
+
+@media (min-width: 768px) {
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+    }
+
+    main {
+        padding: 2rem 1.5rem 3rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    main > h1 {
+        flex: 1 1 100%;
+        font-size: 2rem;
+    }
+
+    main > section {
+        flex: 1 1 calc(50% - 0.75rem);
+    }
+
+    form > div:has(textarea) {
+        width: 100%;
+    }
 }
