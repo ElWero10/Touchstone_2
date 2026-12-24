@@ -72,3 +72,69 @@ nav a:focus-visible {
     background-color: var(--primary);
     color: var(--surface)
 }
+
+/* Main and sections */
+
+main {
+    width: 100%;
+    max-width: 1048px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+h1 {
+    margin: 0 0 0 0.25rem;
+    font-size: 1.75rem;
+    line-height: 1.2rem;
+    color: var(--primary);
+}
+
+h2 {
+    margin: 0 0 0 0.65rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text);
+}
+
+section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+ul,
+ol,
+dl {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+}
+/* li + li broke nav bar, had to add more specificity */
+main li + li {
+    margin-top: 0.35rem;
+}
+
+dt {
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: 0.75rem;
+}
+
+dd {
+    margin-left: 0;
+}
+
+/* Pet spotlight in home section */
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
