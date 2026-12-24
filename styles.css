@@ -138,3 +138,62 @@ figcaption {
     color: var(--muted);
     font-size: 0.9rem;
 }
+
+/* Styling for form in contact.html */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+/* Child selector */
+form > div {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+}
+/* align title with inputs and labels */
+#form-head {
+    margin-left: 0;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    font: inherit;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+button {
+    padding: 0.65rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--primary);
+}
+
+button[type="submit"] {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+
+button[type="reset"] {
+    background-color: transparent;
+    color: var(--primary);
+}
