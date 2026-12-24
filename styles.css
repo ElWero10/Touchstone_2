@@ -85,6 +85,24 @@ main {
     gap: 1.25rem;
 }
 
+/* Fix how you can help section links */
+
+main a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main a:visited {
+    color: var(--primary);
+}
+
+main a:hover,
+main a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
 h1 {
     margin: 0 0 0 0.25rem;
     font-size: 1.75rem;
