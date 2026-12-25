@@ -61,6 +61,21 @@
         <dd>Assist with inquiry follow-ups, photography notes, and community drives.</dd>
       </dl>
     </section>
+
+    <section id="volunteer-tracker">
+        <h2>Volunteer Interest Tracker</h2>
+        <p>Filter roles and save the opportunities you want to bring into your inquiry</p>
+        <div class="filter-controls" role="group" aria-label="Filter volunteer roles">
+            <button type="button" class="filter-btn is-active" data-role-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-role-filter="events" aria-pressed="false">Events</button>
+            <button type="button" class="filter-btn" data-role-filter="logistics" aria-pressed="false">Transport</button>
+            <button type="button" class="filter-btn" data-role-filter="admin" aria-pressed="false">Admin</button>
+            <button type="button" class="filter-btn" data-role-filter="foster" aria-pressed="false">Foster Support</button>
+        </div>
+
+        <p id="saved-roles-summary" class="saved-summary" aria-live="polite"></p>
+        <div id="role-tracker-list" class="role-list"></div>
+    </section>
   </main>
 
   <footer>
