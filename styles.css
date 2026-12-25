@@ -307,3 +307,60 @@ footer a {
     color: var(--surface);
 }
 
+.saved-summary {
+    margin: 0 0 1rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.role-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem;
+    background-color: var(--bg);
+}
+
+.role-btn.is-saved {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+}
+
+/* Inline validation and banner */
+
+.field-error {
+    min-height: 1.2rem;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: #9e2a2b;
+    font-weight: 600;
+}
+
+.input-error {
+    border-color: #9e2a2b;
+    background-color: var(--surface);
+}
+
+.saved-banner {
+    margin-left: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    background-color: #eef6f3;
+    border-left: 4px solid var(--primary);
+}
+
+.form-status.is-error {
+    color: #9e2a2b;
+}
+
+.form-status.is-success {
+    color: var(--primary);
+}
