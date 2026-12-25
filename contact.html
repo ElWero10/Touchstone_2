@@ -24,26 +24,30 @@
         <h1>Volunteer, Foster &amp; Adoption Inquiries</h1>
 
         <section>
-            <h2 id="form-head">Interest Form</h2><br>
-            <form action="" method="post">
+            <h2 id="form-head">Interest Form</h2>
+            <p id="saved-interests-banner" class="saved-banner" hidden></p>
+            <form action="" method="post" novalidate>
                 <div>
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" required aria-describedby="name-error">
+                    <p id="name-error" class="field-error" role="alert" aria-live="polite"></p>
                 </div>
 
                 <div>
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" required aria-describedby="email-error">
+                    <p id="email-error" class="field-error" role="alert" aria-live="polite"></p>
                 </div>
 
                 <div>
                     <label for="interest">Interest Type</label>
-                    <select id="interest" name="interest" required>
+                    <select id="interest" name="interest" required aria-describedby="interest-error">
                         <option value="">Select one</option>
                         <option value="Volunteer">Volunteer</option>
                         <option value="foster">Foster</option>
                         <option value="Adoption">Adoption</option>
                     </select>
+                    <p id="interest-error" class="field-error" role="alert" aria-live="polite"></p>
                 </div>
 
                 <div>
@@ -63,6 +67,7 @@
 
                 <button type="submit">Submit</button>
                 <button type="reset">Clear</button>
+                <p id="form-status" class="form-status" aria-live="polite"></p>
             </form>
         </section>
 
