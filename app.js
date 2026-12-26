@@ -3,7 +3,7 @@
 const VOLUNTEER_ROLES = [
     {
         id: "ambassador",
-        title: "Evenets & Adoption Ambassadors",
+        title: "Events & Adoption Ambassadors",
         category: "events",
         commitment: "Weekends (3-4 hrs)",
         summary: "Greet guests, share information about animals, and help with adoption process."
@@ -68,7 +68,7 @@ function initTracker() {
     section.querySelectorAll("[data-role-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {
             appState.activeCategory = btn.dataset.roleFilter;
-            localStorage.setItem(STORAGE_KEYS.filter, appState.activeCategory);
+            localStorage.setItem(STORAGE_KEYS.roleFilter, appState.activeCategory);
             renderTracker()
         });
     });
@@ -81,6 +81,8 @@ function toggleRole(id) {
     appState.savedRoleIds = appState.savedRoleIds.includes(id)
         ? appState.savedRoleIds.filter((item) => item !== id)
         : [...appState.savedRoleIds, id];
+        saveJSON(STORAGE_KEYS.savedRoles, appState.savedRoleIds);
+        renderTracker();
 }
 
 function renderTracker() {
@@ -124,3 +126,107 @@ function renderTracker() {
         ? `<strong>Saved Interests (${savedTitles.length}):</strong> ${savedTitles.join(", ")} <a href="contact.html" class="inline-action-link">Pre-fill Inquiry Form</a>`
         : 'No roles saved yet. Select roles below or <a href="contact.html">go to the inquiry form</a>.';
 }
+
+// Form validation helpers (contact.html)
+
+function showError(input, message) {
+    const errorEl = document.getElementById(`${input.id}-error`);
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    input.classList.toggle("input-error", Boolean(message));
+    if (errorEl) errorEl.textContent = message;
+}
+
+function validateForm(nameInput, emailInput, interestSelect) {
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const nameOk = name.length >= 2;
+    const interestOk = Boolean(interestSelect.value);
+
+    showError(nameInput, name ? (nameOk ? "" : "Full name must be at least 2 characters.") : "Please enter your full name.");
+    showError(emailInput, email ? (emailOk ? "" : "Please enter a valid email address.") : "Please enter an email address.");
+    showError(interestSelect, interestOk ? "" : "Please select an interest type.");
+
+    return nameOk && emailOk && interestOk;
+}
+
+// Inquiry form draft + saved volunteer role handoff
+
+function initForm() {
+    const form = document.getElementById("inquiry-form");
+    if (!form) return;
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const interestSelect = document.getElementById("interest");
+    const statusEl = document.getElementById("form-status");
+    const bannerEl = document.getElementById("saved-interests-banner");
+
+    const savedIds = loadJSON(STORAGE_KEYS.savedRoles, []);
+    const draft = loadJSON(STORAGE_KEYS.formDraft, {});
+
+    if (draft.name) nameInput.value = draft.name;
+    if (draft.email) emailInput.value = draft.email;
+    if (draft.interest) interestSelect.value = draft.interest;
+    if (!interestSelect.value && savedIds.length > 0) interestSelect.value = "Volunteer";
+
+    const savedTitles = VOLUNTEER_ROLES
+        .filter((r) => savedIds.includes(r.id))
+        .map((r) => r.title);
+
+    if (bannerEl && savedTitles.length > 0) {
+        bannerEl.hidden = false;
+        bannerEl.textContent = `Restored saved volunteer interests from Services: ${savedTitles.join(", ")}.`;
+    }
+
+    form.addEventListener("input", () => {
+        saveJSON(STORAGE_KEYS.formDraft, {
+            name: nameInput.value,
+            email: emailInput.value,
+            interest: interestSelect.value
+        });
+        validateForm(nameInput, emailInput, interestSelect);
+    });
+
+    form.addEventListener("reset", () => {
+        localStorage.removeItem(STORAGE_KEYS.formDraft);
+        [nameInput, emailInput, interestSelect].forEach((el) => showError(el, ""));
+        if (statusEl) {
+            statusEl.textContent = "";
+            statusEl.className = "form-status";
+        }
+    });
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const valid = validateForm(nameInput, emailInput, interestSelect);
+
+        if (!valid) {
+            if (statusEl) {
+                statusEl.textContent = "Please fix the highlighted fields above before submitting.";
+                statusEl.className = "form-status is-error";
+            }
+            form.querySelector('[aria-invalid="true"]')?.focus();
+            return;
+        }
+
+        const currentSavedIds = loadJSON(STORAGE_KEYS.savedRoles, []);
+        const currentSavedTitles = VOLUNTEER_ROLES
+            .filter((r) => currentSavedIds.includes(r.id))
+            .map((r) => r.title);
+
+        if (statusEl) {
+            const note = currentSavedTitles.length ? ` Saved roles noted: ${currentSavedTitles.join(", ")}.` : "";
+            statusEl.textContent = `Thank you, ${nameInput.value.trim()}! Your ${interestSelect.value} inquiry is ready.${note}`;
+            statusEl.className = "form-status is-success";
+        }
+        localStorage.removeItem(STORAGE_KEYS.formDraft);
+    });
+}
+
+// Start features once HTML is parsed
+
+document.addEventListener("DOMContentLoaded", () => {
+    initTracker();
+    initForm();
+});
