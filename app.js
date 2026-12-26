@@ -74,3 +74,53 @@ function initTracker() {
     });
     renderTracker();
 }
+
+// Add or remove roles
+
+function toggleRole(id) {
+    appState.savedRoleIds = appState.savedRoleIds.includes(id)
+        ? appState.savedRoleIds.filter((item) => item !== id)
+        : [...appState.savedRoleIds, id];
+}
+
+function renderTracker() {
+    const list = document.getElementById("role-tracker-list");
+    const summary = document.getElementById("saved-roles-summary");
+    if (!list || !summary) return;
+
+    document.querySelectorAll("[data-role-filter]").forEach((btn) => {
+        const active = btn.dataset.roleFilter === appState.activeCategory;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
+
+    const roles = appState.activeCategory === "all"
+        ? VOLUNTEER_ROLES
+        : VOLUNTEER_ROLES.filter((r) => r.category === appState.activeCategory);
+
+    list.innerHTML = roles.map((role) => {
+        const saved = appState.savedRoleIds.includes(role.id);
+        return `
+        <article class="role-card">
+            <h3>${role.title}</h3>
+            <p class="role-meta">Commitment: ${role.commitment}</p>
+            <p>${role.summary}</p>
+            <button type="button" class="role-btn ${saved ? "is-saved" : ""}" data-role-id="${role.id}" aria-pressed="${saved}">
+                ${saved ? "Saved Interest" : "Save Interest"}
+            </button>
+        </article>
+        `;
+    }).join("");
+
+    list.querySelectorAll("[data-role-id]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleRole(btn.dataset.roleId));
+    });
+
+    const savedTitles = VOLUNTEER_ROLES
+        .filter((r) => appState.savedRoleIds.includes(r.id))
+        .map((r) => r.title);
+
+    summary.innerHTML = savedTitles.length
+        ? `<strong>Saved Interests (${savedTitles.length}):</strong> ${savedTitles.join(", ")} <a href="contact.html" class="inline-action-link">Pre-fill Inquiry Form</a>`
+        : 'No roles saved yet. Select roles below or <a href="contact.html">go to the inquiry form</a>.';
+}
